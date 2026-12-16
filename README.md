@@ -44,3 +44,11 @@ Dalla cartella del clone aggiornato con `git pull --ff-only`, senza ripetere l'i
 Installa i due programmi facoltativi con `sudo apt install rofi fastfetch`. Questi extra non modificano le scorciatoie o il terminale predefinito. Il file BresshSec-XFCE.zip contiene solo il tema base.
 
 La centratura e il ripristino sono stati provati con una configurazione simulata. I temi Rofi e Fastfetch richiedono una verifica nella sessione grafica.
+
+## Avvio rapido in XFCE
+
+Dalla cartella del clone con Rofi e Fastfetch installati, esegui `python3 session.py` senza sudo. Lo script aggiunge a ~/.zshrc un blocco che mostra Fastfetch nelle nuove shell Zsh interattive avviate direttamente da QTerminal. Registra Super + Spazio per Rofi se la combinazione risulta libera in XFCE. Se è occupata mantiene la scorciatoia esistente.
+
+Per annullare queste aggiunte usa `python3 session.py --restore` dalla stessa cartella, prima di spostare o eliminare il clone. Non serve reinstallare il tema base.
+
+La gestione delle scorciatoie e del file Zsh è stata testata con impostazioni simulate.
