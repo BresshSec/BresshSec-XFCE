@@ -1,5 +1,16 @@
 # BresshSec XFCE · Graphite e Tokyo Night
 
+## Bressh Terminal
+
+Con Full attivo, prova il profilo separato da XFCE con `python3 terminal.py`. Non serve sudo. Alla prima apertura verifica il prompt nella nuova finestra. Chiudi la finestra per concludere la prova. Il profilo QTerminal viene creato in una directory temporanea e le modifiche apportate alle preferenze nella finestra separata non vengono salvate in quella standard.
+
+- `source ./switch.zsh --install` rende disponibile il comando `bt` in Zsh se il nome è libero.
+- `python3 terminal.py --install` aggiunge **Bressh Terminal** al menu delle applicazioni. `python3 terminal.py --remove` rimuove la voce. Mantieni il clone nel percorso originale.
+- Il prompt compatto segue la palette del tema e mostra percorso, branch o commit Git, ambiente Python, host SSH, ora ed eventuali errori. Il timer compare dopo due secondi. Il banner iniziale sostituisce Fastfetch solo in questo profilo.
+- Usa JetBrains Mono se presente, altrimenti Cascadia Mono, DejaVu Sans Mono o il monospace di sistema. Scorrimento di 20.000 righe, trasparenza al 6% e margine di 15 px. Per schede singole il menu e la barra delle schede sono nascosti.
+
+Il launcher controlla la sintassi dello script Zsh prima dell'avvio. Per aprire il terminale standard restano disponibili le scorciatoie XFCE esistenti.
+
 ## Neon e avvio animato
 
 | Tokyo Night | BresshSec |

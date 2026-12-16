@@ -51,3 +51,9 @@ if [[ "$1" == --install ]]; then
     done
     unset _bs_name
 fi
+
+if ! whence bt >/dev/null; then
+    function bt {
+        command python3 "${BRESSHSEC_THEME_PATH:h}/terminal.py" &!
+    }
+fi

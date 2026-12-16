@@ -60,6 +60,8 @@ def main(action):
     night = look == "tokyo"
     logo = {"tokyo":"night.txt","bressh":"bressh.txt","base":"monogram.txt"}[look]
     color = "38;2;122;162;247" if night else "38;2;255;129;38"
+    if action=="info" and os.getenv("BRESSH_TERM_SESSION")=="1":
+        return
     if action in ("center", "restore"):
         panel(action == "restore")
     elif action == "menu":
