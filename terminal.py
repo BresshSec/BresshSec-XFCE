@@ -31,13 +31,17 @@ def register(enable):
         launcher.unlink(missing_ok=True)
         print("Voce del menu rimossa.")
 
+transparency_file=banner.config.with_name("transparency")
 def profile(font):
+    percent=int(transparency_file.read_text().strip()) if transparency_file.exists() else 82
+    if not 0<=percent<=95:
+        raise RuntimeError("Percentuale non valida")
     return f"""[General]
 colorScheme=BresshGraphite
 fontFamily={font}
 fontSize=11
 TerminalMargin=15
-TerminalTransparency=6
+TerminalTransparency={percent}
 HistoryLimited=true
 HistoryLimitedTo=20000
 HideTabBarWithOneTab=true
@@ -56,16 +60,28 @@ size=@Size(1060 640)
 def sandbox(font):
     with tempfile.TemporaryDirectory(prefix="bressh-terminal-") as tmp:
         folder=Path(tmp)
-        ini=folder/"terminal.ini"
+        ini=folder/"qterminal.org/qterminal.ini"
+        ini.parent.mkdir()
         ini.write_text(profile(font))
         shutil.copyfile(here/"terminal.zsh",folder/".zshrc")
         env=dict(os.environ,ZDOTDIR=tmp,BRESSH_TERM_SESSION="1",SHELL="/usr/bin/zsh")
+        env["BT_SAVED_XDG"]=os.environ.get("XDG_CONFIG_HOME","")
+        env["XDG_CONFIG_HOME"]=tmp
         env.pop("BT_LOCAL_BANNER",None)
         if banner.current():
             env["BT_LOCAL_BANNER"]=str(here/"banner.py")
         yield ini,env
 
 def main(args):
+    if len(args)==2 and args[0]=="--transparency":
+        if not args[1].isdigit() or not 0<=int(args[1])<=95:
+            raise RuntimeError("Scegli una percentuale da 0 a 95.")
+        transparency_file.parent.mkdir(parents=True,exist_ok=True)
+        if transparency_file.is_symlink():
+            raise RuntimeError("Percorso non regolare.")
+        transparency_file.write_text(str(int(args[1]))+"\n")
+        print("Trasparenza salvata. Apri una nuova finestra con bt.")
+        return
     if len(args)==2 and args[0]=="--brand":
         banner.save(args[1])
         print("Profilo aggiornato. Apri una nuova finestra con bt.")
@@ -91,7 +107,7 @@ def main(args):
                 font=face
                 break
     with sandbox(font) as (ini,env):
-        sp.run(["qterminal","-p",str(ini)],env=env,check=True)
+        sp.run(["qterminal"],env=env,check=True)
 if __name__=="__main__":
     if os.geteuid()==0:
         sys.exit("Avvia il terminale senza sudo.")

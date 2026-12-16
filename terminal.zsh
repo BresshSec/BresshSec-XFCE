@@ -1,5 +1,11 @@
 # QTerminal reads this file only inside the temporary Bressh profile.
 unset ZDOTDIR
+if [[ -n "$BT_SAVED_XDG" ]]; then
+    export XDG_CONFIG_HOME="$BT_SAVED_XDG"
+else
+    unset XDG_CONFIG_HOME
+fi
+unset BT_SAVED_XDG
 [[ -r "$HOME/.zshrc" ]] && source "$HOME/.zshrc"
 unset BRESSH_TERM_SESSION
 autoload -Uz add-zsh-hook
@@ -47,7 +53,7 @@ function _bs_term_precmd {
     (( rc != 0 )) && arrow=203
     PROMPT="%F{$accent}╭─%f %B%F{$accent}%3~%f%b  ${extra}"$'\n'"%F{$arrow}╰─❯%f "
     RPROMPT=$clock
-    if [[ -n "$BT_LOCAL_BANNER" && $COLUMNS -ge 70 ]]; then
+    if [[ -n "$BT_LOCAL_BANNER" ]]; then
         local dirseg='%K{#7aa2f7}%F{#15161e}%B %3~ %b'
         local gitseg='%k%F{#7aa2f7}▶%f'
         if [[ -n "$branch" ]]; then

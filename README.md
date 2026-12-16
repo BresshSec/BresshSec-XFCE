@@ -2,6 +2,10 @@
 
 ## Bressh Terminal
 
+Lo sfondo del profilo bt usa l'82% di trasparenza. Regolalo con `python3 terminal.py --transparency 65` e apri una nuova finestra. Valori da 0 a 95. Serve il compositore XFCE attivo. I nomi brevi restano a blocchi anche se QTerminal comunica una larghezza ridotta durante l'avvio. 
+
+Per cambiare l'avatar del tuo account XFCE usa `python3 avatar.py /percorso/immagine.png` senza sudo. Lo script usa PyGObject, GdkPixbuf, ~/.face e, se presente, AccountsService. Può cambiare anche l'immagine al login. `python3 avatar.py --restore` recupera il backup locale in ~/.local/share/bt-avatar. Il nome utente resta invariato.
+
 Per un banner personale usa `python3 terminal.py --brand NOME` con 1–14 lettere A-Z, poi apri `bt`. Il nome rimane nella configurazione locale dell'utente in `~/.config/bt-terminal/wordmark` o nella directory XDG equivalente. Il profilo mostra un simbolo rosso, il nome in caratteri a blocchi, Fastfetch e un prompt Zsh a segmenti. Su finestre strette usa una versione compatta. Per tornare al banner precedente usa `python3 terminal.py --brand --reset`. Le modifiche valgono per le nuove finestre del profilo.
 
 Con Full attivo, prova il profilo separato da XFCE con `python3 terminal.py`. Non serve sudo. Alla prima apertura verifica il prompt nella nuova finestra. Chiudi la finestra per concludere la prova. Il profilo QTerminal viene creato in una directory temporanea e le modifiche apportate alle preferenze nella finestra separata non vengono salvate in quella standard.

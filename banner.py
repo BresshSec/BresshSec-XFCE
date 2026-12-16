@@ -33,7 +33,7 @@ def save(value):
 
 def render(value,width):
     red,white,end="\033[38;2;232;52;64m","\033[38;2;233;239;255m","\033[0m"
-    if width<20+8*len(value):
+    if width<20+8*len(value) and len(value)>7:
         return red+"● "+white+value+end
     out=[]
     for i,mark in enumerate(ball):
