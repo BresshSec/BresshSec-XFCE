@@ -10,6 +10,22 @@ source ./switch.zsh --install
 btpro
 ~~~
 
+### Terminale predefinito in XFCE
+
+Dopo aver provato btpro, dalla cartella del progetto esegui una volta senza sudo
+
+~~~sh
+/usr/bin/python3 default_terminal.py install
+~~~
+
+Usa Ctrl+Alt+T, il lanciatore del terminale nel pannello o Tokyo Night Studio nel menu. I comandi personalizzati restano invariati. Le richieste XFCE con comandi da eseguire continuano a usare QTerminal. Mantieni il clone nella stessa posizione. Il backup è in ~/.local/share/bt-terminal/default.json salvo percorsi XDG personalizzati.
+
+Per ripristinare la configurazione precedente esegui
+
+~~~sh
+/usr/bin/python3 default_terminal.py restore
+~~~
+
 Avvio diretto con /usr/bin/python3 ~/BresshSec-XFCE/studio.py. Mantieni il clone sul disco. La scritta ASCII legge il nome locale di bt (impostalo con python3 terminal.py --brand NOME). Fastfetch e il nome occupano cinque righe scorrevoli. Nelle finestre strette appaiono due righe di testo. Il compositore XFCE permette di vedere lo sfondo sotto la superficie blu al 92% di opacità. Per regolare una singola finestra usa `BT_OPACITY=85 btpro` (da 1 a 100, dove 100 è opaco). I dati sono rilevati all'apertura. Usa btinfo per ristampare la testata e Ctrl+L per pulire lo schermo. Ctrl+Maiusc+C/V copia o incolla, Ctrl+Maiusc+N apre una finestra. Per le icone del prompt sono opzionali fonts-powerline e fonts-font-awesome. Il ramo compare nelle cartelle Git e la durata dopo un secondo. Il profilo bt originale resta disponibile.
 
 ## Bressh Terminal
