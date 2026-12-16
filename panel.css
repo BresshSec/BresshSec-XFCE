@@ -1,0 +1,20 @@
+/* BresshSec Full: inset graphite panel */
+window.xfce4-panel.background {
+    background-image: none;
+    background-color: #111419;
+    background-clip: padding-box;
+    border: 3px solid transparent;
+    border-radius: 15px;
+    color: #e6edf3;
+}
+window.xfce4-panel.background button {
+    border-radius: 8px;
+    padding: 0 4px;
+}
+window.xfce4-panel.background button:hover,
+window.xfce4-panel.background button:checked {
+    background-image: none;
+    background-color: #38291f;
+    box-shadow: inset 0 -2px #ff8126;
+    color: #ff923f;
+}

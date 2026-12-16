@@ -1,54 +1,45 @@
-# BresshSec XFCE
+# BresshSec XFCE · Full
 
-Tema grafite e arancione per Kali Linux con XFCE, X11 e Zsh.
+Tema grafite e arancione per Kali Linux con XFCE 4.20, X11, QTerminal e Zsh.
 
-![Sfondo BresshSec](BresshSec.png)
+![Sfondo](BresshSec.png)
 
-## Installazione
+[Scarica il pacchetto Full](https://raw.githubusercontent.com/BresshSec/BresshSec-XFCE/main/BresshSec-XFCE-Full.zip) · [Guida alle singole funzioni](BASE.md)
 
-Esegui questi comandi in una sessione grafica XFCE, senza sudo. Servono Git, Python 3 e xfconf-query.
+## Aggiornamento dalla versione base
+
+Se hai già installato il tema con Git, usa il clone originale. Non estrarre una seconda copia sopra il clone. Da un terminale della sessione grafica:
 
 ```bash
-git clone --depth 1 https://github.com/BresshSec/BresshSec-XFCE.git &&
-cd BresshSec-XFCE &&
-python3 install.py
+cd ~/BresshSec-XFCE
+git pull --ff-only
+sudo apt install xfce4-genmon-plugin rofi fastfetch
+python3 full.py --check
 ```
 
-In alternativa, [scarica lo ZIP](https://raw.githubusercontent.com/BresshSec/BresshSec-XFCE/main/BresshSec-XFCE.zip), estrailo e avvia `python3 install.py` nella cartella estratta `BresshSec`.
+Per una nuova installazione, clona il repository oppure estrai lo ZIP Full. Dalla cartella del progetto installa le dipendenze indicate sopra, esegui `python3 install.py` una sola volta e poi `python3 full.py --check`.
 
-Apri un nuovo terminale per vedere il prompt. Esci e rientra nella sessione XFCE per aggiornare il pannello.
+## Applicazione e ripristino
 
-## Modifiche
+Chiudi le preferenze del pannello e le altre finestre di QTerminal. Dopo il controllo, esegui **senza sudo**:
 
-- Imposta lo sfondo sui monitor e sugli spazi di lavoro già configurati in XFCE.
-- Riduce all’88% il primo pannello con lunghezza configurata al 95% o superiore. Conserva i plugin.
-- Aggiunge il prompt a `~/.zshrc` e lo stile del pannello al CSS GTK 3 dell’utente. Il risultato dipende dal tema GTK attivo.
+```bash
+python3 full.py --apply
+```
 
-## Ripristino
+Il pannello viene chiuso e riavviato per aggiornare i plugin. Se non ricompare, premi Alt + F2 e avvia `xfce4-panel`. Esci e rientra in XFCE. Conserva la cartella del progetto perché le scorciatoie la utilizzano.
 
-Dalla stessa cartella dello script esegui `python3 install.py --restore`, poi rientra nella sessione XFCE.
+Per rimuovere soltanto Full esegui `python3 full.py --restore` e rientra nella sessione. Le aggiunte di session.py già presenti prima di Full vengono conservate. Per rimuovere anche le fasi precedenti segui [la guida base](BASE.md) in ordine inverso. I backup privati in `~/.local/share/bresshsec-xfce/full/` possono contenere dati personali. Non pubblicarli.
 
-I backup rimangono in `~/.local/share/bresshsec-xfce/`. Mantienili privati perché possono contenere configurazioni personali.
+## Cosa cambia
 
-Installazione e ripristino sono stati provati con impostazioni simulate. La resa grafica su Kali resta da verificare.
+- Pannello superiore centrato da 38 px, con bordo trasparente e angoli arrotondati. L'effetto flottante dipende dal compositore e dal tema GTK. Larghezza e plugin esistenti vengono conservati. La B sostituisce l'icona del menu se il plugin supporta la proprietà button-icon.
+- Il monitor Genmon aggiunge CPU, RAM, VPN e IPv4 ogni quattro secondi. IP indica l'indirizzo locale dell'interfaccia della route IPv4 predefinita. Il monitor non interroga servizi esterni. Considera che l'indirizzo sarà visibile durante le condivisioni schermo.
+- VPN mostra NM per un profilo VPN attivo in NetworkManager, WG per WireGuard, TUN? per una possibile interfaccia tunnel, — se non rilevata e ? se lo stato non è disponibile. Non verifica la protezione del traffico.
+- Le cartelle generiche diventano arancioni. Le icone speciali e quelle delle applicazioni vengono ereditate dal tema precedente.
+- QTerminal riceve la palette BresshGraphite. Lo script imposta il colore e il 10% di trasparenza se trova il gruppo General nella configurazione standard. Se la finestra resta blu, seleziona BresshGraphite dalle preferenze di QTerminal dopo averlo riaperto.
+- Fastfetch parte nelle nuove shell Zsh aperte direttamente da QTerminal. **Super + Spazio** apre Rofi se la combinazione è libera in XFCE. Puoi sempre usare `python3 extras.py menu` dalla cartella del progetto. Esc chiude il menu.
 
-## Extra facoltativi disponibili nel repository Git
+## Verifiche
 
-Dalla cartella del clone aggiornato con `git pull --ff-only`, senza ripetere l'installazione:
-
-- `python3 extras.py center` centra il pannello superiore sulla risoluzione corrente di un singolo monitor X11. Richiede xrandr e xfconf-query. Conserva lunghezza e plugin.
-- `python3 extras.py restore` ripristina la posizione. Eseguilo prima di rimuovere il tema o di ripetere la centratura dopo un cambio di risoluzione.
-- `python3 extras.py menu` apre Rofi con il tema grafite per questa esecuzione. Premi Esc per uscire.
-- `python3 extras.py info` mostra il monogramma e i dati di sistema con Fastfetch nel terminale corrente.
-
-Installa i due programmi facoltativi con `sudo apt install rofi fastfetch`. Questi extra non modificano le scorciatoie o il terminale predefinito. Il file BresshSec-XFCE.zip contiene solo il tema base.
-
-La centratura e il ripristino sono stati provati con una configurazione simulata. I temi Rofi e Fastfetch richiedono una verifica nella sessione grafica.
-
-## Avvio rapido in XFCE
-
-Dalla cartella del clone con Rofi e Fastfetch installati, esegui `python3 session.py` senza sudo. Lo script aggiunge a ~/.zshrc un blocco che mostra Fastfetch nelle nuove shell Zsh interattive avviate direttamente da QTerminal. Registra Super + Spazio per Rofi se la combinazione risulta libera in XFCE. Se è occupata mantiene la scorciatoia esistente.
-
-Per annullare queste aggiunte usa `python3 session.py --restore` dalla stessa cartella, prima di spostare o eliminare il clone. Non serve reinstallare il tema base.
-
-La gestione delle scorciatoie e del file Zsh è stata testata con impostazioni simulate.
+`python3 test_full.py` simula installazione e ripristino, scorciatoia occupata, modifiche successive, errore parziale, Genmon precedente alla 4.2 e calcolo delle statistiche. Test eseguiti in simulazione. La resa grafica di Full va verificata in XFCE. Lo ZIP BresshSec-XFCE.zip precedente contiene solo il tema base.
