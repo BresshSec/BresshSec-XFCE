@@ -27,6 +27,12 @@ def svg(name,user,info):
         out.append(f'<rect x="{361+i*54}" y="267" width="45" height="26" fill="#{c}"/>')
     return "".join(out)+"</svg>"
 
+def opacity(value,composited):
+    if not composited: return 1.0
+    try: percent=int(value)
+    except (ValueError,TypeError): percent=92
+    return percent/100 if 1<=percent<=100 else 0.92
+
 def start():
     if os.geteuid()==0 or not os.getenv("DISPLAY"):
         sys.exit("Avvia dalla sessione XFCE senza sudo.")
@@ -71,6 +77,7 @@ def start():
     icon=Gtk.Image.new_from_icon_name("utilities-terminal",Gtk.IconSize.BUTTON)
     head.pack_start(icon)
     win.set_titlebar(head)
+    alpha=opacity(os.getenv("BT_OPACITY"),screen.is_composited() and visual is not None)
     style=Gtk.CssProvider()
     style.load_from_data(b"""
     #studio { background: transparent; }
@@ -79,10 +86,10 @@ def start():
     #studio headerbar .title { font: bold 13pt Sans; }
     #studio headerbar button { background:transparent; color:#eff3ff; border:none; box-shadow:none; }
     #studio headerbar button:hover { background:#394568; }
-    #studio #surface { background:rgba(15,18,34,0.83); border:1px solid #78adff;
+    #studio #surface { background:rgba(15,18,34,%s); border:1px solid #78adff;
         border-top:0; border-radius:0 0 12px 12px; padding:14px 20px 16px; }
-    #studio vte-terminal { padding:0; background-color:transparent; }
-    """)
+    #studio vte-terminal { padding:0; }
+    """ % str(alpha).encode("ascii"))
     Gtk.StyleContext.add_provider_for_screen(screen,style,Gtk.STYLE_PROVIDER_PRIORITY_USER)
     box=Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=8)
     box.set_name("surface")
@@ -102,8 +109,8 @@ def start():
         c=Gdk.RGBA()
         c.parse(value)
         return c
-    bg=color("#101222")
-    bg.alpha=0.0 if screen.is_composited() else 1.0
+    bg=color("#0f1222")
+    bg.alpha=alpha
     term.set_colors(color("#eef0ff"),bg,[color("#"+v) for v in "15161e f7768e 9ece6a e0af68 7aa2f7 bb9af7 7dcfff c0caf5 565f89 ff899d b9f27c ffc777 89b4fa cba6f7 b4f9f8 f0f4ff".split()])
     term.set_color_cursor(color("#c7a6ff"))
     term.set_color_cursor_foreground(color("#101222"))

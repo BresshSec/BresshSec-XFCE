@@ -4,6 +4,13 @@ from xml.etree import ElementTree as ET
 import pro,studio
 
 class StudioTests(unittest.TestCase):
+    def test_opacity(self):
+        for value in (None,"invalid","0","101"):
+            self.assertEqual(studio.opacity(value,True),0.92)
+        self.assertEqual(studio.opacity("85",True),0.85)
+        self.assertEqual(studio.opacity("85",False),1.0)
+        self.assertEqual(studio.opacity("100",True),1.0)
+
     def test_width(self):
         for groups in ("","icons","powericons"):
             with patch.dict(os.environ,BT_GLYPHS=groups):

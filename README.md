@@ -10,7 +10,7 @@ source ./switch.zsh --install
 btpro
 ~~~
 
-Avvio diretto con /usr/bin/python3 ~/BresshSec-XFCE/studio.py. Mantieni il clone sul disco. Il badge legge il nome locale di bt (impostalo con python3 terminal.py --brand NOME). Il disegno è una ricostruzione vettoriale. Il compositore XFCE permette di vedere lo sfondo sotto la superficie blu all'83% di opacità. I dati sono rilevati all'apertura. Ctrl+Maiusc+H mostra o nasconde la testata, Ctrl+Maiusc+C/V copia o incolla, Ctrl+Maiusc+N apre una finestra. Per le icone del prompt sono opzionali fonts-powerline e fonts-font-awesome. Il ramo compare nelle cartelle Git e la durata dopo un secondo. Il profilo bt originale resta disponibile.
+Avvio diretto con /usr/bin/python3 ~/BresshSec-XFCE/studio.py. Mantieni il clone sul disco. Il badge legge il nome locale di bt (impostalo con python3 terminal.py --brand NOME). Il disegno è una ricostruzione vettoriale. Il compositore XFCE permette di vedere lo sfondo sotto la superficie blu al 92% di opacità. Per regolare una singola finestra usa `BT_OPACITY=85 btpro` (da 1 a 100, dove 100 è opaco). I dati sono rilevati all'apertura. Ctrl+Maiusc+H mostra o nasconde la testata, Ctrl+Maiusc+C/V copia o incolla, Ctrl+Maiusc+N apre una finestra. Per le icone del prompt sono opzionali fonts-powerline e fonts-font-awesome. Il ramo compare nelle cartelle Git e la durata dopo un secondo. Il profilo bt originale resta disponibile.
 
 ## Bressh Terminal
 
