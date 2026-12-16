@@ -8,6 +8,20 @@ Tema grafite e arancione per Kali Linux con XFCE 4.20, X11, QTerminal e Zsh.
 
 [Scarica il pacchetto Full](https://raw.githubusercontent.com/BresshSec/BresshSec-XFCE/main/BresshSec-XFCE-Full.zip) · [Guida alle singole funzioni](BASE.md)
 
+## Comandi rapidi per Zsh con Full attivo
+
+Anche `Bressh` con l'iniziale maiuscola attiva BresshSec.
+
+Dal clone originale esegui una sola volta, senza sudo:
+
+```zsh
+git pull --ff-only && source ./switch.zsh --install
+```
+
+Puoi usare `tema` per alternare le due versioni, `tokyo` per Tokyo Night e `bressh` per BresshSec da qualsiasi cartella. Partendo da Full originale, il primo `tema` attiva Tokyo Night. I nomi già occupati vengono lasciati invariati. Il comando aggiorna il prompt e riavvia brevemente il pannello XFCE. Se QTerminal mantiene la palette precedente, chiudilo e riaprilo.
+
+Per disattivare questi comandi nelle nuove shell, dal clone esegui `python3 theme.py --disable`. L'attivazione aggiunge una sola riga di caricamento a ~/.zshrc con il percorso del clone. Lascia il clone nella stessa posizione.
+
 ## Se hai già Full attivo
 
 Aggiorna il clone con `git pull --ff-only`. Dalla stessa cartella scegli **un solo comando**, senza sudo.

@@ -69,11 +69,15 @@ def exercise(home, mode):
                 snapshot=f.session.rc.read_text(),f.css.read_text()
                 theme.switch("bressh")
                 assert values["xsettings"][f.icons]=="BresshCopper"
-                theme.switch("tokyo")
+                theme.shortcuts(True)
+                theme.shortcuts(True)
+                assert f.session.rc.read_text().count("# BresshSec quick switch")==1
+                assert theme.switch("toggle",quick=True)=="tokyo"
                 assert "Tokyo Night" in f.session.rc.read_text()
                 assert values["xfce4-desktop"][keywall].endswith("TokyoNight.png")
                 theme.switch("tokyo")
-                theme.switch("bressh")
+                assert theme.switch("toggle",quick=True)=="bressh"
+                theme.shortcuts(False)
                 assert values["xfce4-desktop"][keywall]=="original.png"
                 assert f.session.rc.read_text()==snapshot[0]
                 theme.switch("restore")

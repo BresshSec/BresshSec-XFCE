@@ -81,9 +81,11 @@ def plan(name):
             prop(ch,k,val,str(wallpaper) if night else val)
     return dict(name=name,edits=edits,props=props)
 
-def switch(name):
+def switch(name, quick=False):
     before=read(record)
     previous=json.loads(before) if before else {}
+    if name=="toggle":
+        name="bressh" if previous.get("name")=="tokyo" else "tokyo"
     target=plan(name) if name!="restore" else {}
     files={}
     props={}
@@ -131,7 +133,39 @@ def switch(name):
             except Exception as err:
                 print("Ripristino parziale:",err,file=sys.stderr)
         raise
-    print("Tema:",name,"• Esci e rientra in XFCE per aggiornare palette e icone.")
+    if not quick:
+        print("Tema:",name,"• Esci e rientra in XFCE per aggiornare palette e icone.")
+    return name
+
+def shortcuts(enable):
+    import shlex
+    rc=f.session.rc
+    content=read(rc)
+    if content is None:
+        raise RuntimeError("File .zshrc assente.")
+    script=shlex.quote(str(here/"switch.zsh"))
+    block=f"\n# BresshSec quick switch\n[[ -r {script} ]] && source {script} --load\n"
+    if enable:
+        if not (here/"switch.zsh").is_file():
+            raise RuntimeError("Manca switch.zsh.")
+        if block not in content:
+            if "# BresshSec quick switch" in content:
+                raise RuntimeError("Controlla la vecchia configurazione quick switch in ~/.zshrc.")
+            write(rc,content+block)
+    elif block in content:
+        write(rc,content.replace(block,"",1))
+
+def quick_switch(action):
+    import fcntl, subprocess
+    with (f.root/"switch.lock").open("a") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        name=switch(action,quick=True)
+        try:
+            subprocess.run(["xfce4-panel","--restart"],stdout=subprocess.DEVNULL,
+                           check=True,timeout=5)
+        except (OSError,subprocess.SubprocessError):
+            print("Per aggiornare il pannello rientra in XFCE.",file=sys.stderr)
+        print(name)
 
 if __name__=="__main__":
     if os.geteuid()==0 or not os.getenv("DISPLAY"):
@@ -139,9 +173,15 @@ if __name__=="__main__":
     os.umask(0o077)
     if not f.state.exists():
         sys.exit("Serve BresshSec Full attivo.")
-    if sys.argv[1:] not in (["bressh"],["tokyo"],["restore"]):
-        sys.exit("python3 theme.py bressh | tokyo | restore")
+    args=sys.argv[1:]
     try:
-        switch(sys.argv[1])
+        if args in (["--enable"],["--disable"]):
+            shortcuts(args[0]=="--enable")
+        elif len(args)==2 and args[0]=="--quick" and args[1] in ("bressh","tokyo","toggle"):
+            quick_switch(args[1])
+        elif len(args)==1 and args[0] in ("bressh","tokyo","restore","toggle"):
+            switch(args[0])
+        else:
+            sys.exit("python3 theme.py bressh | tokyo | toggle | restore")
     except (RuntimeError,OSError) as exc:
         sys.exit(str(exc))
