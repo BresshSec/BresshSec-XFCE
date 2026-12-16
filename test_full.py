@@ -5,10 +5,13 @@ from unittest.mock import patch
 import tempfile, json, shutil
 import full as f
 import status
+import theme, install
 
 def exercise(home, mode):
     home=Path(home)
+    f.base=home
     f.root=home/"full"
+    theme.record=f.root/"appearance.json"
     f.state=f.root/"state.json"
     f.cfg=home/"cfg"
     f.data=home/"data"
@@ -19,6 +22,8 @@ def exercise(home, mode):
     f.qfile.write_text(original)
     f.session.rc=home/"zshrc"
     f.session.rc.write_bytes(b"alias a=b\n"+(f.session.block if mode=="existing" else b""))
+    if mode=="switch":
+        f.session.rc.write_bytes(f.session.rc.read_bytes()+install.prompt.encode())
     oldrc=f.session.rc.read_bytes()
     f.session.base=home
     for name in ("extras.py","graphite.rasi","monogram.txt"):
@@ -57,6 +62,30 @@ def exercise(home, mode):
             assert mode=="fail" and str(ex)=="simulated failure"
         else:
             assert mode!="fail"
+            if mode=="switch":
+                keywall="/backdrop/screen0/monitor0/workspace0/last-image"
+                values["xfce4-desktop"]={keywall:"original.png"}
+                (home/"active.json").write_text(json.dumps({"props":[["xfce4-desktop",keywall,"kali.png","original.png"]]}))
+                snapshot=f.session.rc.read_text(),f.css.read_text()
+                theme.switch("bressh")
+                assert values["xsettings"][f.icons]=="BresshCopper"
+                theme.switch("tokyo")
+                assert "Tokyo Night" in f.session.rc.read_text()
+                assert values["xfce4-desktop"][keywall].endswith("TokyoNight.png")
+                theme.switch("tokyo")
+                theme.switch("bressh")
+                assert values["xfce4-desktop"][keywall]=="original.png"
+                assert f.session.rc.read_text()==snapshot[0]
+                theme.switch("restore")
+                assert (f.session.rc.read_text(),f.css.read_text())==snapshot
+                assert values["xsettings"][f.icons]=="BresshSecFull"
+                f.css.write_text("custom")
+                try:
+                    theme.switch("tokyo")
+                    raise AssertionError("Should detect edited CSS")
+                except RuntimeError:
+                    assert f.css.read_text()=="custom" and not theme.record.exists()
+                f.css.write_text(snapshot[1])
             assert f.ids(key)==[1,2,4,3] and "BresshGraphite" in f.qfile.read_text()
             assert f.session.rc.read_bytes().count(f.session.block)==1
             if mode=="existing":assert keys==before
@@ -72,7 +101,7 @@ def exercise(home, mode):
         assert set(values[f.panel])==set(original_panel)
 
 if __name__=="__main__":
-    for m in ("fresh","existing","manual","fail","legacy"):
+    for m in ("fresh","existing","manual","fail","legacy","switch"):
         with tempfile.TemporaryDirectory() as h:
             exercise(h,m)
             print("OK",m)

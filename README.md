@@ -1,10 +1,24 @@
-# BresshSec XFCE · Full
+# BresshSec XFCE · Graphite e Tokyo Night
 
 Tema grafite e arancione per Kali Linux con XFCE 4.20, X11, QTerminal e Zsh.
 
-![Sfondo](BresshSec.png)
+| BresshSec | Tokyo Night |
+|---|---|
+| ![Grafite](BresshSec.png) | ![Tokyo](TokyoNight.png) |
 
 [Scarica il pacchetto Full](https://raw.githubusercontent.com/BresshSec/BresshSec-XFCE/main/BresshSec-XFCE-Full.zip) · [Guida alle singole funzioni](BASE.md)
+
+## Se hai già Full attivo
+
+Aggiorna il clone con `git pull --ff-only`. Dalla stessa cartella scegli **un solo comando**, senza sudo.
+
+| Comando | Risultato |
+|---|---|
+| `python3 theme.py bressh` | Grafite e arancione, monogramma geometrico, icona terminale e margini del pannello rivisti |
+| `python3 theme.py tokyo` | Tokyo sotto la pioggia, dettagli azzurri e viola, torre in Fastfetch, Rofi, pannello, prompt, cartelle e palette QTerminal coordinati |
+| `python3 theme.py restore` | Aspetto originale di Full, senza disinstallare il tema |
+
+Salva il lavoro ed esci e rientra in XFCE per ricaricare il CSS e le icone. Super + Spazio apre il menu se la scorciatoia è attiva. Il selettore conserva i plugin e rifiuta le modifiche quando trova contenuti inattesi nei file gestiti. Conserva il clone nella posizione attuale. Le applicazioni che incorporano la propria icona possono ignorare il tema. Le anteprime mostrano gli sfondi.
 
 ## Aggiornamento dalla versione base
 
@@ -27,7 +41,7 @@ Chiudi le preferenze del pannello e le altre finestre di QTerminal. Dopo il cont
 python3 full.py --apply
 ```
 
-Il pannello viene chiuso e riavviato per aggiornare i plugin. Se non ricompare, premi Alt + F2 e avvia `xfce4-panel`. Esci e rientra in XFCE. Conserva la cartella del progetto perché le scorciatoie la utilizzano.
+Il pannello viene chiuso e riavviato per aggiornare i plugin. Se non ricompare, premi Alt + F2 e avvia `xfce4-panel`. Scegli un tema con uno dei comandi sopra, poi esci e rientra in XFCE. Conserva la cartella del progetto perché le scorciatoie la utilizzano.
 
 Per rimuovere soltanto Full esegui `python3 full.py --restore` e rientra nella sessione. Le aggiunte di session.py già presenti prima di Full vengono conservate. Per rimuovere anche le fasi precedenti segui [la guida base](BASE.md) in ordine inverso. I backup privati in `~/.local/share/bresshsec-xfce/full/` possono contenere dati personali. Non pubblicarli.
 

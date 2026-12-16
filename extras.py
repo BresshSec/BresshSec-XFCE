@@ -53,16 +53,22 @@ def panel(undo=False):
     print("Posizione impostata. Annulla con python3 extras.py restore")
 
 def main(action):
+    import json
+    config = backup.parent/"full/appearance.json"
+    look = json.loads(config.read_text())["name"] if config.exists() else "base"
+    night = look == "tokyo"
+    logo = {"tokyo":"night.txt","bressh":"bressh.txt","base":"monogram.txt"}[look]
+    color = "38;2;122;162;247" if night else "38;2;255;129;38"
     if action in ("center", "restore"):
         panel(action == "restore")
     elif action == "menu":
         if not shutil.which("rofi"):
             sys.exit("Installa rofi per il menu.")
-        os.execlp("rofi","rofi","-show","drun","-theme",str(here/"graphite.rasi"),"-drun-display-format","{name}","-display-drun","BresshSec")
+        os.execlp("rofi","rofi","-show","drun","-theme",str(here/("night.rasi" if night else "graphite.rasi")),"-drun-display-format","{name}","-display-drun","Tokyo Night" if night else "BresshSec")
     elif action == "info":
         if not shutil.which("fastfetch"):
             sys.exit("Installa fastfetch per le informazioni di sistema.")
-        os.execlp("fastfetch","fastfetch","--logo-type","file","--logo",str(here/"monogram.txt"),"--logo-color-1","38;2;255;107;0","--color-keys","38;2;255;107;0","--structure","title:os:kernel:uptime:de:terminal:cpu:memory")
+        os.execlp("fastfetch","fastfetch","--logo-type","file","--logo",str(here/logo),"--logo-color-1",color,"--logo-color-2","38;2;187;154;247","--logo-padding-right","4","--color-keys",color,"--structure","title:os:kernel:uptime:de:terminal:cpu:memory")
     else:
         sys.exit("python3 extras.py center | restore | menu | info")
 

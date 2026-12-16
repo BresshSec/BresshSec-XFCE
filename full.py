@@ -261,6 +261,9 @@ if __name__=="__main__":
     elif args==["--restore"]:
         if not state.is_file():
             sys.exit("Nessuna installazione Full attiva.")
+        if (root/"appearance.json").exists():
+            import theme
+            theme.switch("restore")
         with paused():
             undo(json.loads(state.read_text()))
     elif args==["--apply"]:
