@@ -33,3 +33,10 @@ function _bt_pro_after {
 }
 add-zsh-hook preexec _bt_pro_before
 add-zsh-hook precmd _bt_pro_after
+
+function btinfo {
+    /usr/bin/python3 "$_bt_pro_file" header
+}
+if [[ -t 1 ]]; then
+    btinfo
+fi

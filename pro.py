@@ -29,7 +29,7 @@ def clip(s,n):
 def facts():
     data={}
     try:
-        proc=sp.run(["fastfetch","--format","json","--structure","os:kernel:de:terminal:shell:memory"],
+        proc=sp.run(["fastfetch","--format","json","--structure","os:de:memory"],
                     timeout=2,capture_output=True,text=True,check=True)
         for obj in json.loads(proc.stdout):
             if isinstance(obj.get("result"),dict):
@@ -45,7 +45,33 @@ def facts():
         mem=f"{m['used']/2**30:.2f} / {m['total']/2**30:.2f} GiB"
     return [("OS",data.get("os",{}).get("prettyName") or "Linux"),("Kernel",os.uname().release),
             ("Desktop",desc("de",os.getenv("XDG_CURRENT_DESKTOP","XFCE"))),
-            ("Terminal",desc("terminal","QTerminal")),("Shell",desc("shell","zsh")),("Memory",mem)]
+            ("Memory",mem)]
+def header(width,name,user,info):
+    import banner
+    name=name if banner.valid(name) else "ZSH"
+    width=max(1,width-1)
+    left=6*len(name)-1
+    if width<left+26:
+        return [col(mauve)+clip(name+"  "+clean(user),width)+clear,
+                col(cyan)+clip(clean(info[0][1]),width)+clear]
+    letters=[bytes.fromhex(banner.rows[ord(c)-65]) for c in name]
+    shades=(cyan,"80ceff",blue,"a19fff",mauve)
+    avail=width-left-5
+    details=[col(mauve)+clip(clean(user),avail)]
+    for key,value in info:
+        details.append(col(cyan)+key.ljust(9)+col(ice)+clip(clean(value),avail-9))
+    lines=[]
+    for i,detail in enumerate(details):
+        art=" ".join("".join("#" if letter[i] & bit else " " for bit in (16,8,4,2,1)) for letter in letters)
+        lines.append(col(shades[i])+"\033[1m"+art+clear+col("586990")+"  │  "+detail+clear)
+    return lines
+
+if __name__=="__main__" and sys.argv[1:]==["header"]:
+    import banner,getpass
+    info=facts()
+    print("\n".join(header(shutil.get_terminal_size().columns,banner.current(),
+                           getpass.getuser()+"@"+socket.gethostname(),info)))
+
 def git():
     for args in (["symbolic-ref","--short","-q","HEAD"],["rev-parse","--short","HEAD"]):
         try:

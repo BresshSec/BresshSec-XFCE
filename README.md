@@ -5,12 +5,12 @@
 Finestra GTK con terminale VTE e Zsh. Dal clone in XFCE esegui
 
 ~~~sh
-sudo apt install -y python3-gi python3-gi-cairo gir1.2-gtk-3.0 gir1.2-vte-2.91 librsvg2-common fonts-dejavu-core fastfetch zsh
+sudo apt install -y python3-gi gir1.2-gtk-3.0 gir1.2-vte-2.91 fonts-dejavu-core fastfetch zsh
 source ./switch.zsh --install
 btpro
 ~~~
 
-Avvio diretto con /usr/bin/python3 ~/BresshSec-XFCE/studio.py. Mantieni il clone sul disco. Il badge legge il nome locale di bt (impostalo con python3 terminal.py --brand NOME). Il disegno è una ricostruzione vettoriale. Il compositore XFCE permette di vedere lo sfondo sotto la superficie blu al 92% di opacità. Per regolare una singola finestra usa `BT_OPACITY=85 btpro` (da 1 a 100, dove 100 è opaco). I dati sono rilevati all'apertura. Ctrl+Maiusc+H mostra o nasconde la testata, Ctrl+Maiusc+C/V copia o incolla, Ctrl+Maiusc+N apre una finestra. Per le icone del prompt sono opzionali fonts-powerline e fonts-font-awesome. Il ramo compare nelle cartelle Git e la durata dopo un secondo. Il profilo bt originale resta disponibile.
+Avvio diretto con /usr/bin/python3 ~/BresshSec-XFCE/studio.py. Mantieni il clone sul disco. La scritta ASCII legge il nome locale di bt (impostalo con python3 terminal.py --brand NOME). Fastfetch e il nome occupano cinque righe scorrevoli. Nelle finestre strette appaiono due righe di testo. Il compositore XFCE permette di vedere lo sfondo sotto la superficie blu al 92% di opacità. Per regolare una singola finestra usa `BT_OPACITY=85 btpro` (da 1 a 100, dove 100 è opaco). I dati sono rilevati all'apertura. Usa btinfo per ristampare la testata e Ctrl+L per pulire lo schermo. Ctrl+Maiusc+C/V copia o incolla, Ctrl+Maiusc+N apre una finestra. Per le icone del prompt sono opzionali fonts-powerline e fonts-font-awesome. Il ramo compare nelle cartelle Git e la durata dopo un secondo. Il profilo bt originale resta disponibile.
 
 ## Bressh Terminal
 
