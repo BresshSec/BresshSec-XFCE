@@ -31,3 +31,16 @@ Dalla stessa cartella dello script esegui `python3 install.py --restore`, poi ri
 I backup rimangono in `~/.local/share/bresshsec-xfce/`. Mantienili privati perché possono contenere configurazioni personali.
 
 Installazione e ripristino sono stati provati con impostazioni simulate. La resa grafica su Kali resta da verificare.
+
+## Extra facoltativi disponibili nel repository Git
+
+Dalla cartella del clone aggiornato con `git pull --ff-only`, senza ripetere l'installazione:
+
+- `python3 extras.py center` centra il pannello superiore sulla risoluzione corrente di un singolo monitor X11. Richiede xrandr e xfconf-query. Conserva lunghezza e plugin.
+- `python3 extras.py restore` ripristina la posizione. Eseguilo prima di rimuovere il tema o di ripetere la centratura dopo un cambio di risoluzione.
+- `python3 extras.py menu` apre Rofi con il tema grafite per questa esecuzione. Premi Esc per uscire.
+- `python3 extras.py info` mostra il monogramma e i dati di sistema con Fastfetch nel terminale corrente.
+
+Installa i due programmi facoltativi con `sudo apt install rofi fastfetch`. Questi extra non modificano le scorciatoie o il terminale predefinito. Il file BresshSec-XFCE.zip contiene solo il tema base.
+
+La centratura e il ripristino sono stati provati con una configurazione simulata. I temi Rofi e Fastfetch richiedono una verifica nella sessione grafica.
