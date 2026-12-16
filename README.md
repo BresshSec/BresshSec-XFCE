@@ -1,5 +1,17 @@
 # BresshSec XFCE · Graphite e Tokyo Night
 
+## Tokyo Night Studio
+
+Finestra GTK con terminale VTE e Zsh. Dal clone in XFCE esegui
+
+~~~sh
+sudo apt install -y python3-gi python3-gi-cairo gir1.2-gtk-3.0 gir1.2-vte-2.91 librsvg2-common fonts-dejavu-core fastfetch zsh
+source ./switch.zsh --install
+btpro
+~~~
+
+Avvio diretto con /usr/bin/python3 ~/BresshSec-XFCE/studio.py. Mantieni il clone sul disco. Il badge legge il nome locale di bt (impostalo con python3 terminal.py --brand NOME). Il disegno è una ricostruzione vettoriale. Il compositore XFCE permette di vedere lo sfondo sotto la superficie blu all'83% di opacità. I dati sono rilevati all'apertura. Ctrl+Maiusc+H mostra o nasconde la testata, Ctrl+Maiusc+C/V copia o incolla, Ctrl+Maiusc+N apre una finestra. Per le icone del prompt sono opzionali fonts-powerline e fonts-font-awesome. Il ramo compare nelle cartelle Git e la durata dopo un secondo. Il profilo bt originale resta disponibile.
+
 ## Bressh Terminal
 
 Lo sfondo del profilo bt usa l'82% di trasparenza. Regolalo con `python3 terminal.py --transparency 65` e apri una nuova finestra. Valori da 0 a 95. Serve il compositore XFCE attivo. I nomi brevi restano a blocchi anche se QTerminal comunica una larghezza ridotta durante l'avvio. 
@@ -13,7 +25,7 @@ Con Full attivo, prova il profilo separato da XFCE con `python3 terminal.py`. No
 - `source ./switch.zsh --install` rende disponibile il comando `bt` in Zsh se il nome è libero.
 - `python3 terminal.py --install` aggiunge **Bressh Terminal** al menu delle applicazioni. `python3 terminal.py --remove` rimuove la voce. Mantieni il clone nel percorso originale.
 - Il prompt compatto segue la palette del tema e mostra percorso, branch o commit Git, ambiente Python, host SSH, ora ed eventuali errori. Il timer compare dopo due secondi. Il banner iniziale sostituisce Fastfetch solo in questo profilo.
-- Usa JetBrains Mono se presente, altrimenti Cascadia Mono, DejaVu Sans Mono o il monospace di sistema. Scorrimento di 20.000 righe, trasparenza al 6% e margine di 15 px. Per schede singole il menu e la barra delle schede sono nascosti.
+- Usa JetBrains Mono se presente, altrimenti Cascadia Mono, DejaVu Sans Mono o il monospace di sistema. Scorrimento di 20.000 righe, trasparenza configurabile e margine di 15 px. Per schede singole il menu e la barra delle schede sono nascosti.
 
 Il launcher controlla la sintassi dello script Zsh prima dell'avvio. Per aprire il terminale standard restano disponibili le scorciatoie XFCE esistenti.
 

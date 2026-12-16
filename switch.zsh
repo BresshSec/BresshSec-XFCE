@@ -57,3 +57,9 @@ if ! whence bt >/dev/null; then
         command python3 "${BRESSHSEC_THEME_PATH:h}/terminal.py" &!
     }
 fi
+
+if ! whence btpro >/dev/null; then
+    function btpro {
+        command /usr/bin/python3 "${BRESSHSEC_THEME_PATH:h}/studio.py" &!
+    }
+fi
