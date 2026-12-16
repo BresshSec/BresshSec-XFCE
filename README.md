@@ -2,6 +2,8 @@
 
 ## Bressh Terminal
 
+Per un banner personale usa `python3 terminal.py --brand NOME` con 1–14 lettere A-Z, poi apri `bt`. Il nome rimane nella configurazione locale dell'utente in `~/.config/bt-terminal/wordmark` o nella directory XDG equivalente. Il profilo mostra un simbolo rosso, il nome in caratteri a blocchi, Fastfetch e un prompt Zsh a segmenti. Su finestre strette usa una versione compatta. Per tornare al banner precedente usa `python3 terminal.py --brand --reset`. Le modifiche valgono per le nuove finestre del profilo.
+
 Con Full attivo, prova il profilo separato da XFCE con `python3 terminal.py`. Non serve sudo. Alla prima apertura verifica il prompt nella nuova finestra. Chiudi la finestra per concludere la prova. Il profilo QTerminal viene creato in una directory temporanea e le modifiche apportate alle preferenze nella finestra separata non vengono salvate in quella standard.
 
 - `source ./switch.zsh --install` rende disponibile il comando `bt` in Zsh se il nome è libero.

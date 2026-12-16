@@ -47,10 +47,25 @@ function _bs_term_precmd {
     (( rc != 0 )) && arrow=203
     PROMPT="%F{$accent}╭─%f %B%F{$accent}%3~%f%b  ${extra}"$'\n'"%F{$arrow}╰─❯%f "
     RPROMPT=$clock
+    if [[ -n "$BT_LOCAL_BANNER" && $COLUMNS -ge 70 ]]; then
+        local dirseg='%K{#7aa2f7}%F{#15161e}%B %3~ %b'
+        local gitseg='%k%F{#7aa2f7}▶%f'
+        if [[ -n "$branch" ]]; then
+            gitseg='%K{#9ece6a}%F{#7aa2f7}▶%F{#15161e} git %8v %k%F{#9ece6a}▶%f'
+        fi
+        local contextseg=''
+        [[ -n "$SSH_CONNECTION" ]] && contextseg=' %F{yellow}ssh %n@%m%f'
+        [[ -n "$envname" ]] && contextseg+=' %F{114}py %9v%f'
+        PROMPT="${dirseg}${gitseg}${contextseg}"$'\n'"%F{$arrow}❯%f "
+        RPROMPT="%F{$arrow}✓%f  $clock"
+        (( rc != 0 )) && RPROMPT=$clock
+    fi
     return 0
 }
 add-zsh-hook preexec _bs_term_preexec
 add-zsh-hook precmd _bs_term_precmd
-if [[ -t 1 ]]; then
+if [[ -t 1 && -n "$BT_LOCAL_BANNER" ]]; then
+    command python3 "$BT_LOCAL_BANNER"
+elif [[ -t 1 ]]; then
     print -P '%F{245}  B R E S S H   /   Z S H%f'
 fi

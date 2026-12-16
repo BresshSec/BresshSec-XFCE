@@ -2,6 +2,7 @@
 import os, sys, shutil, tempfile, subprocess as sp
 from pathlib import Path
 from contextlib import contextmanager
+import banner
 
 here=Path(__file__).resolve().parent
 data=Path(os.environ.get("XDG_DATA_HOME") or Path.home()/".local/share")
@@ -58,9 +59,17 @@ def sandbox(font):
         ini=folder/"terminal.ini"
         ini.write_text(profile(font))
         shutil.copyfile(here/"terminal.zsh",folder/".zshrc")
-        yield ini,dict(os.environ,ZDOTDIR=tmp,BRESSH_TERM_SESSION="1",SHELL="/usr/bin/zsh")
+        env=dict(os.environ,ZDOTDIR=tmp,BRESSH_TERM_SESSION="1",SHELL="/usr/bin/zsh")
+        env.pop("BT_LOCAL_BANNER",None)
+        if banner.current():
+            env["BT_LOCAL_BANNER"]=str(here/"banner.py")
+        yield ini,env
 
 def main(args):
+    if len(args)==2 and args[0]=="--brand":
+        banner.save(args[1])
+        print("Profilo aggiornato. Apri una nuova finestra con bt.")
+        return
     if args==["--remove"]:
         register(False)
         return
