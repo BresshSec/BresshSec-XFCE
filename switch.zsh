@@ -39,6 +39,12 @@ fi
 if ! whence Bressh >/dev/null; then
     function Bressh { _bresshsec_switch bressh; }
 fi
+if ! whence neon >/dev/null; then
+    function neon { _bresshsec_switch neon; }
+fi
+if ! whence sobrio >/dev/null; then
+    function sobrio { _bresshsec_switch classic; }
+fi
 if [[ "$1" == --install ]]; then
     for _bs_name in tema tokyo bressh Bressh; do
         whence -v "$_bs_name"

@@ -74,9 +74,15 @@ def exercise(home, mode):
                 assert f.session.rc.read_text().count("# BresshSec quick switch")==1
                 assert theme.switch("toggle",quick=True)=="tokyo"
                 assert "Tokyo Night" in f.session.rc.read_text()
+                assert theme.switch("neon",quick=True)=="tokyo"
+                assert "#7dd5ff" in f.css.read_text()
+                assert values[f.panel][p+"/icon-size"]=="22"
                 assert values["xfce4-desktop"][keywall].endswith("TokyoNight.png")
                 theme.switch("tokyo")
                 assert theme.switch("toggle",quick=True)=="bressh"
+                assert "Quiet highlights" in f.css.read_text()
+                theme.switch("classic",quick=True)
+                assert "Quiet highlights" not in f.css.read_text()
                 theme.shortcuts(False)
                 assert values["xfce4-desktop"][keywall]=="original.png"
                 assert f.session.rc.read_text()==snapshot[0]

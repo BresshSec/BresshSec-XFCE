@@ -55,7 +55,8 @@ def panel(undo=False):
 def main(action):
     import json
     config = backup.parent/"full/appearance.json"
-    look = json.loads(config.read_text())["name"] if config.exists() else "base"
+    settings = json.loads(config.read_text()) if config.exists() else {}
+    look = settings.get("name","base")
     night = look == "tokyo"
     logo = {"tokyo":"night.txt","bressh":"bressh.txt","base":"monogram.txt"}[look]
     color = "38;2;122;162;247" if night else "38;2;255;129;38"
@@ -64,7 +65,10 @@ def main(action):
     elif action == "menu":
         if not shutil.which("rofi"):
             sys.exit("Installa rofi per il menu.")
-        os.execlp("rofi","rofi","-show","drun","-theme",str(here/("night.rasi" if night else "graphite.rasi")),"-drun-display-format","{name}","-display-drun","Tokyo Night" if night else "BresshSec")
+        style = "night.rasi" if night else "graphite.rasi"
+        if settings.get("neon"):
+            style = "neon-"+look+".rasi"
+        os.execlp("rofi","rofi","-show","drun","-theme",str(here/style),"-drun-display-format","{name}","-display-drun","Tokyo Night" if night else "BresshSec")
     elif action == "info":
         if not shutil.which("fastfetch"):
             sys.exit("Installa fastfetch per le informazioni di sistema.")

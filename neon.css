@@ -1,0 +1,36 @@
+/* Quiet highlights on the active surface only. */
+window.xfce4-panel.background {
+    background-color: #111419;
+    box-shadow: inset 0 0 0 1px alpha(#ff8126,0.22);
+}
+window.xfce4-panel.background button:checked {
+    background-image: linear-gradient(to bottom, alpha(#ff8126,0.03), alpha(#ff8126,0.14));
+    background-color: #111419;
+    box-shadow: inset 0 -2px #ff8126, inset 0 -5px 10px alpha(#ff8126,0.12);
+    color: #ffbf80;
+}
+window.xfce4-panel.background button:hover {
+    box-shadow: inset 0 0 0 1px alpha(#ffbf80,0.42);
+}
+window.thunar toolbar, window.thunar .sidebar,
+window.thunar menubar, window.thunar statusbar {
+    background-color: #111419;
+    color: #e6edf3;
+}
+window.thunar entry:focus, window.thunar button:checked,
+window.thunar notebook > header tab:checked {
+    box-shadow: inset 0 -2px #ff8126, inset 0 -5px 10px alpha(#ff8126,0.09);
+}
+window.thunar .view:selected, window.thunar .sidebar row:selected,
+window.thunar iconview:selected {
+    background-color: #402b1f;
+    color: #ffbf80;
+}
+#XfceNotifyWindow {
+    background-color: #111419;
+    color: #e6edf3;
+    border-radius: 12px;
+    box-shadow: inset 3px 0 #ff8126, inset 0 0 0 1px alpha(#ff8126,0.20);
+}
+#XfceNotifyWindow progressbar progress { background-color: #ff8126; }
+window.thunar scrollbar slider:hover { background-color: #ff8126; }

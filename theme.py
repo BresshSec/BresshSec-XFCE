@@ -30,7 +30,7 @@ def tint(text, colors):
         text=text.replace(a,b)
     return text
 
-def plan(name):
+def plan(name,neon=False,previous=None):
     d=json.loads(f.state.read_text())
     night=name=="tokyo"
     accent="#7aa2f7" if night else "#ff8126"
@@ -63,7 +63,11 @@ def plan(name):
     monitor=f.root/"status.py"
     metrics=assets[monitor].replace("#ff8126",accent).replace('+"   ".join','+"    ".join').replace('</span> {v}', '</span>  {v}')
     add(monitor,assets[monitor],metrics)
-    css=d["style"].replace("padding: 0 4px","padding: 0 5px").replace("border-radius: 15px","border-radius: 13px")
+    css=d["style"].replace("padding: 0 4px","padding: 0 2px").replace("border-radius: 15px","border-radius: 13px")
+    css+="\n"+(here/"fit.css").read_text()
+    sizekey=d["key"].rsplit("/",1)[0]+"/icon-size"
+    original=next((v[2] for v in (previous or {}).get("props",[]) if v[1]==sizekey),f.read(sizekey))
+    prop(f.panel,sizekey,original,"22")
     if night:
         css=tint(css,{"#111419":"#1a1b26","#e6edf3":"#c0caf5","#38291f":"#292e42","#ff8126":accent,"#ff923f":secondary})
         q=f.data/"qterminal/color-schemes/BresshGraphite.colorscheme"
@@ -72,6 +76,11 @@ def plan(name):
         new=re.sub(r"(?m)^Color=.*$",lambda _: "Color="+next(colors),assets[q])
         add(q,assets[q],new)
         add(f.session.rc,install.prompt,install.prompt.replace("{208}BresshSec","{#bb9af7}Tokyo Night").replace("{208}","{#7aa2f7}").replace("{white}","{#c0caf5}"),True)
+    if neon:
+        light=(here/"neon.css").read_text()
+        if night:
+            light=tint(light,{"#111419":"#151824","#ff8126":"#7dd5ff","#ffbf80":"#c3a6ff","#e6edf3":"#c0caf5","#402b1f":"#282e48"})
+        css+="\n"+light
     add(f.css,d["style"],css,True)
     wallpaper=here/("TokyoNight.png" if night else "BresshSec.png")
     if not wallpaper.is_file():
@@ -79,14 +88,18 @@ def plan(name):
     for ch,k,_,val in json.loads((f.base/"active.json").read_text())["props"]:
         if ch=="xfce4-desktop" and k.endswith("/last-image"):
             prop(ch,k,val,str(wallpaper) if night else val)
-    return dict(name=name,edits=edits,props=props)
+    return dict(name=name,edits=edits,props=props,neon=neon)
 
 def switch(name, quick=False):
     before=read(record)
     previous=json.loads(before) if before else {}
     if name=="toggle":
         name="bressh" if previous.get("name")=="tokyo" else "tokyo"
-    target=plan(name) if name!="restore" else {}
+    neon=previous.get("neon",False)
+    if name in ("neon","classic"):
+        neon=name=="neon"
+        name=previous.get("name","bressh")
+    target=plan(name,neon,previous) if name!="restore" else {}
     files={}
     props={}
     for config,reverse in [(previous,True),(target,False)]:
@@ -119,8 +132,9 @@ def switch(name, quick=False):
                 done.append((write,(p,old)))
         for (ch,k),(old,new) in props.items():
             if old!=new:
-                f.setprop(k,new,"string",ch)
-                done.append((f.setprop,(k,old,"string",ch)))
+                kind="uint" if k.endswith("/icon-size") else "string"
+                f.setprop(k,new,kind,ch)
+                done.append((f.setprop,(k,old,kind,ch)))
         for p,(old,new) in files.items():
             if old is not None and new is None:
                 write(p,None)
@@ -177,11 +191,13 @@ if __name__=="__main__":
     try:
         if args in (["--enable"],["--disable"]):
             shortcuts(args[0]=="--enable")
-        elif len(args)==2 and args[0]=="--quick" and args[1] in ("bressh","tokyo","toggle"):
+        elif len(args)==1 and args[0] in ("neon","classic"):
+            quick_switch(args[0])
+        elif len(args)==2 and args[0]=="--quick" and args[1] in ("bressh","tokyo","toggle","neon","classic"):
             quick_switch(args[1])
         elif len(args)==1 and args[0] in ("bressh","tokyo","restore","toggle"):
             switch(args[0])
         else:
-            sys.exit("python3 theme.py bressh | tokyo | toggle | restore")
+            sys.exit("python3 theme.py bressh | tokyo | toggle | neon | classic | restore")
     except (RuntimeError,OSError) as exc:
         sys.exit(str(exc))

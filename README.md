@@ -1,5 +1,21 @@
 # BresshSec XFCE · Graphite e Tokyo Night
 
+## Neon e avvio animato
+
+| Tokyo Night | BresshSec |
+|---|---|
+| ![B in azzurro e viola](tokyo-boot.gif) | ![B in ambra](bressh-boot.gif) |
+
+Con Full già installato, aggiorna il clone da Zsh:
+
+```zsh
+cd ~/BresshSec-XFCE && git pull --ff-only && source ./switch.zsh --install && neon
+```
+
+Il comando `neon` conserva la palette attiva, centra le icone della lista finestre con margini interni azzerati, imposta a 22 px le icone del pannello e aggiunge accenti a pannello, Rofi, Thunar e notifiche GTK. Chiudi e riapri le applicazioni per ricaricare il CSS. Il risultato dipende dal tema GTK. `sobrio` toglie gli accenti mantenendo la correzione delle icone. Entrambe le scelte seguono i comandi `tokyo`, `bressh` e `tema`. Per riportare anche la dimensione delle icone al valore iniziale usa `python3 theme.py restore`.
+
+L'animazione di avvio è opzionale e separata. [Istruzioni per Plymouth e ripristino](AVVIO.md).
+
 Tema grafite e arancione per Kali Linux con XFCE 4.20, X11, QTerminal e Zsh.
 
 | BresshSec | Tokyo Night |
